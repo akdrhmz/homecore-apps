@@ -24,6 +24,7 @@ def main() -> int:
         errs.append("index.json: schema must be 1")
     apps = idx.get("apps") or []
     seen = set()
+    seen_ports = {}
     for a in apps:
         aid = a.get("id", "?")
         for k in REQUIRED:
@@ -39,6 +40,10 @@ def main() -> int:
         port = a.get("default_port")
         if not isinstance(port, int) or not (1 <= port <= 65535):
             errs.append(f"{aid}: bad default_port")
+        elif port in seen_ports:
+            errs.append(f"{aid}: default_port {port} already used by {seen_ports[port]}")
+        else:
+            seen_ports[port] = aid
         cpath = os.path.join(ROOT, str(a.get("path")), "compose.yaml")
         if not os.path.isfile(cpath):
             errs.append(f"{aid}: compose.yaml missing")
