@@ -1,0 +1,18 @@
+services:
+  webtop:
+    image: lscr.io/linuxserver/webtop:ubuntu-xfce
+    container_name: webtop
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Istanbul
+    ports:
+      - "${PORT:-3015}:3000"
+    volumes:
+      - webtop_config:/config
+    shm_size: "1gb"
+volumes:
+  webtop_config:

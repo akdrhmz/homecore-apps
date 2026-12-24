@@ -1,0 +1,11 @@
+services:
+  nextcloud:
+    image: nextcloud:stable
+    container_name: nextcloud
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8088}:80"
+    volumes:
+      - nextcloud_html:/var/www/html
+volumes:
+  nextcloud_html:

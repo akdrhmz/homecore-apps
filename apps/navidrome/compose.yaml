@@ -1,0 +1,15 @@
+services:
+  navidrome:
+    image: deluan/navidrome:latest
+    container_name: navidrome
+    restart: unless-stopped
+    ports:
+      - "${PORT:-4533}:4533"
+    environment:
+      - ND_SCANSCHEDULE=1h
+    volumes:
+      - navidrome_data:/data
+      - navidrome_music:/music:ro
+volumes:
+  navidrome_data:
+  navidrome_music:

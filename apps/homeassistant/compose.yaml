@@ -1,0 +1,13 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8123}:8123"
+    environment:
+      - TZ=Europe/Istanbul
+    volumes:
+      - homeassistant_config:/config
+volumes:
+  homeassistant_config:

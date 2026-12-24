@@ -1,0 +1,15 @@
+services:
+  freshrss:
+    image: lscr.io/linuxserver/freshrss:latest
+    container_name: freshrss
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Istanbul
+    ports:
+      - "${PORT:-8084}:80"
+    volumes:
+      - freshrss_config:/config
+volumes:
+  freshrss_config:

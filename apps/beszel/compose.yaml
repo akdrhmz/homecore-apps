@@ -1,0 +1,11 @@
+services:
+  beszel:
+    image: henrygd/beszel:latest
+    container_name: beszel
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8092}:8090"
+    volumes:
+      - beszel_data:/beszel_data
+volumes:
+  beszel_data:

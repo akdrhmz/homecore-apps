@@ -1,0 +1,15 @@
+services:
+  openlist:
+    image: openlistteam/openlist:latest
+    container_name: openlist
+    restart: unless-stopped
+    ports:
+      - "${PORT:-5244}:5244"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Istanbul
+    volumes:
+      - openlist_data:/opt/openlist/data
+volumes:
+  openlist_data:
