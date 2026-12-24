@@ -77,7 +77,7 @@ scripts/validate.py        schema/parse validation
 {
   "schema": 1,
   "name": "HomeCore Apps",
-  "revision": "2026.12.23-2",
+  "revision": "2026.12.24-1",
   "updated": "2026-12-24",
   "apps": [
     {
@@ -89,7 +89,8 @@ scripts/validate.py        schema/parse validation
       "icon": "play", "logo": "…", "tone": "violet",
       "default_port": 8096,
       "image": "jellyfin/jellyfin:latest",
-      "path": "apps/jellyfin"
+      "path": "apps/jellyfin",
+      "version": "12.4"
     }
   ]
 }
@@ -107,18 +108,20 @@ scripts/validate.py        schema/parse validation
 | `default_port` | Default for `${PORT:-N}` |
 | `image` | Main image (same as compose) |
 | `path` | Stack folder (`apps/<id>`) |
+| `version` | Latest stable app release (shown on cards; does not pin the image tag) |
 
 ## Version policy
 
 - Channel-tagged images (`latest`, `stable`, `main`, `ubuntu-xfce`) stay current automatically; `docker compose pull` fetches the newest build.
 - Version-pinned images — Immich `v4.0.1`, Uptime Kuma `2` — are watched weekly by Dependabot; updates arrive as PRs and must pass CI.
 - Uptime Kuma had long been pinned on 1.x; it now tracks the 2.x line (2.5.13).
+- `version` is the latest stable app release shown on store cards and in source comparisons; images still mostly follow `latest`/`stable` channels. Bump `revision` whenever you update version info.
 - To pin a specific release, change the `image:` tag in the relevant `compose.yaml` (and the `image` field in `index.json`).
 
 ## Contributing: adding an app
 
 1. Create `apps/<id>/compose.yaml` (`services:` + `image:`; host port `${PORT:-<default>}`).
-2. Add the app to `index.json` → `apps`; required fields: `id`, `name`, `category`, `tagline_tr`, `tagline_en`, `desc_tr`, `desc_en`, `icon`, `tone`, `default_port`, `image`, `path`.
+2. Add the app to `index.json` → `apps`; required fields: `id`, `name`, `category`, `tagline_tr`, `tagline_en`, `desc_tr`, `desc_en`, `icon`, `tone`, `default_port`, `image`, `path`, `version`.
 3. Do not reuse a default port (ports must be unique in the list).
 4. Run `python3 scripts/validate.py`.
 5. Open a PR; once CI passes, it's ready.

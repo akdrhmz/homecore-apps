@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "HomeCore Apps",
-  "revision": "2026.12.23-2",
+  "revision": "2026.12.24-1",
   "updated": "2026-12-24",
   "apps": [
     {
@@ -16,7 +16,8 @@
       "tone": "emerald",
       "default_port": 3000,
       "image": "adguard/adguardhome:latest",
-      "path": "apps/adguardhome"
+      "path": "apps/adguardhome",
+      "version": "1.0.3"
     },
     {
       "id": "jellyfin",
@@ -30,7 +31,8 @@
       "tone": "violet",
       "default_port": 8096,
       "image": "jellyfin/jellyfin:latest",
-      "path": "apps/jellyfin"
+      "path": "apps/jellyfin",
+      "version": "12.4"
     },
     {
       "id": "uptime-kuma",
@@ -44,7 +46,8 @@
       "tone": "emerald",
       "default_port": 3001,
       "image": "louislam/uptime-kuma:2",
-      "path": "apps/uptime-kuma"
+      "path": "apps/uptime-kuma",
+      "version": "2.5.13"
     },
     {
       "id": "vaultwarden",
@@ -58,7 +61,8 @@
       "tone": "sky",
       "default_port": 8222,
       "image": "vaultwarden/server:latest",
-      "path": "apps/vaultwarden"
+      "path": "apps/vaultwarden",
+      "version": "1.38.0"
     },
     {
       "id": "stirling-pdf",
@@ -72,7 +76,8 @@
       "tone": "rose",
       "default_port": 8085,
       "image": "frooodle/s-pdf:latest",
-      "path": "apps/stirling-pdf"
+      "path": "apps/stirling-pdf",
+      "version": "3.6.2"
     },
     {
       "id": "filebrowser",
@@ -86,7 +91,8 @@
       "tone": "amber",
       "default_port": 8082,
       "image": "filebrowser/filebrowser:latest",
-      "path": "apps/filebrowser"
+      "path": "apps/filebrowser",
+      "version": "2.63.23"
     },
     {
       "id": "openlist",
@@ -100,7 +106,8 @@
       "tone": "sky",
       "default_port": 5244,
       "image": "openlistteam/openlist:latest",
-      "path": "apps/openlist"
+      "path": "apps/openlist",
+      "version": "4.2.10"
     },
     {
       "id": "syncthing",
@@ -114,7 +121,8 @@
       "tone": "sky",
       "default_port": 8384,
       "image": "lscr.io/linuxserver/syncthing:latest",
-      "path": "apps/syncthing"
+      "path": "apps/syncthing",
+      "version": "2.2.0"
     },
     {
       "id": "homeassistant",
@@ -128,7 +136,8 @@
       "tone": "sky",
       "default_port": 8123,
       "image": "ghcr.io/home-assistant/home-assistant:stable",
-      "path": "apps/homeassistant"
+      "path": "apps/homeassistant",
+      "version": "2026.12.3"
     },
     {
       "id": "npm",
@@ -142,7 +151,8 @@
       "tone": "emerald",
       "default_port": 81,
       "image": "jc21/nginx-proxy-manager:latest",
-      "path": "apps/npm"
+      "path": "apps/npm",
+      "version": "2.17.1"
     },
     {
       "id": "dozzle",
@@ -156,7 +166,8 @@
       "tone": "amber",
       "default_port": 8888,
       "image": "amir20/dozzle:latest",
-      "path": "apps/dozzle"
+      "path": "apps/dozzle",
+      "version": "11.6.6"
     },
     {
       "id": "qbittorrent",
@@ -170,7 +181,8 @@
       "tone": "sky",
       "default_port": 8090,
       "image": "lscr.io/linuxserver/qbittorrent:latest",
-      "path": "apps/qbittorrent"
+      "path": "apps/qbittorrent",
+      "version": "5.3.1"
     },
     {
       "id": "portainer",
@@ -184,7 +196,8 @@
       "tone": "sky",
       "default_port": 9000,
       "image": "portainer/portainer-ce:latest",
-      "path": "apps/portainer"
+      "path": "apps/portainer",
+      "version": "2.45.6"
     },
     {
       "id": "homepage",
@@ -198,7 +211,8 @@
       "tone": "violet",
       "default_port": 3005,
       "image": "ghcr.io/gethomepage/homepage:latest",
-      "path": "apps/homepage"
+      "path": "apps/homepage",
+      "version": "2.11.0"
     },
     {
       "id": "nextcloud",
@@ -213,7 +227,8 @@
       "tone": "sky",
       "default_port": 8088,
       "image": "nextcloud:stable",
-      "path": "apps/nextcloud"
+      "path": "apps/nextcloud",
+      "version": "35.0.4"
     },
     {
       "id": "immich",
@@ -228,7 +243,8 @@
       "tone": "violet",
       "default_port": 2283,
       "image": "ghcr.io/immich-app/immich-server:v4.0.1",
-      "path": "apps/immich"
+      "path": "apps/immich",
+      "version": "4.0.1"
     },
     {
       "id": "paperless-ngx",
@@ -243,7 +259,8 @@
       "tone": "emerald",
       "default_port": 8010,
       "image": "ghcr.io/paperless-ngx/paperless-ngx:latest",
-      "path": "apps/paperless-ngx"
+      "path": "apps/paperless-ngx",
+      "version": "3.6.3"
     },
     {
       "id": "navidrome",
@@ -258,7 +275,8 @@
       "tone": "sky",
       "default_port": 4533,
       "image": "deluan/navidrome:latest",
-      "path": "apps/navidrome"
+      "path": "apps/navidrome",
+      "version": "0.66.0"
     },
     {
       "id": "open-webui",
@@ -273,7 +291,8 @@
       "tone": "violet",
       "default_port": 3080,
       "image": "ghcr.io/open-webui/open-webui:main",
-      "path": "apps/open-webui"
+      "path": "apps/open-webui",
+      "version": "0.14.3"
     },
     {
       "id": "n8n",
@@ -288,7 +307,8 @@
       "tone": "rose",
       "default_port": 5678,
       "image": "docker.n8n.io/n8nio/n8n:latest",
-      "path": "apps/n8n"
+      "path": "apps/n8n",
+      "version": "3.7.6"
     },
     {
       "id": "memos",
@@ -303,7 +323,8 @@
       "tone": "amber",
       "default_port": 5230,
       "image": "neosmemo/memos:stable",
-      "path": "apps/memos"
+      "path": "apps/memos",
+      "version": "26.11.3"
     },
     {
       "id": "actual-budget",
@@ -318,7 +339,8 @@
       "tone": "emerald",
       "default_port": 5006,
       "image": "docker.io/actualbudget/actual-server:latest",
-      "path": "apps/actual-budget"
+      "path": "apps/actual-budget",
+      "version": "26.12.0"
     },
     {
       "id": "beszel",
@@ -333,7 +355,8 @@
       "tone": "sky",
       "default_port": 8092,
       "image": "henrygd/beszel:latest",
-      "path": "apps/beszel"
+      "path": "apps/beszel",
+      "version": "0.21.2"
     },
     {
       "id": "freshrss",
@@ -348,7 +371,8 @@
       "tone": "sky",
       "default_port": 8084,
       "image": "lscr.io/linuxserver/freshrss:latest",
-      "path": "apps/freshrss"
+      "path": "apps/freshrss",
+      "version": "1.31.1"
     },
     {
       "id": "it-tools",
@@ -363,7 +387,8 @@
       "tone": "emerald",
       "default_port": 8086,
       "image": "corentinth/it-tools:latest",
-      "path": "apps/it-tools"
+      "path": "apps/it-tools",
+      "version": "2024.10.22"
     },
     {
       "id": "webtop",
@@ -378,7 +403,8 @@
       "tone": "violet",
       "default_port": 3015,
       "image": "lscr.io/linuxserver/webtop:ubuntu-xfce",
-      "path": "apps/webtop"
+      "path": "apps/webtop",
+      "version": "e3522475-ls18"
     },
     {
       "id": "guacamole",
@@ -392,7 +418,8 @@
       "tone": "emerald",
       "default_port": 8089,
       "image": "guacamole/guacamole:latest",
-      "path": "apps/guacamole"
+      "path": "apps/guacamole",
+      "version": "1.6.0"
     }
   ]
 }

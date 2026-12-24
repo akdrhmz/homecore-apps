@@ -77,7 +77,7 @@ scripts/validate.py        şema/çözümleme doğrulaması
 {
   "schema": 1,
   "name": "HomeCore Apps",
-  "revision": "2026.12.23-2",
+  "revision": "2026.12.24-1",
   "updated": "2026-12-24",
   "apps": [
     {
@@ -89,7 +89,8 @@ scripts/validate.py        şema/çözümleme doğrulaması
       "icon": "play", "logo": "…", "tone": "violet",
       "default_port": 8096,
       "image": "jellyfin/jellyfin:latest",
-      "path": "apps/jellyfin"
+      "path": "apps/jellyfin",
+      "version": "12.4"
     }
   ]
 }
@@ -107,18 +108,20 @@ scripts/validate.py        şema/çözümleme doğrulaması
 | `default_port` | `${PORT:-N}` varsayılanı |
 | `image` | Ana imaj (compose ile aynı) |
 | `path` | Stack klasörü (`apps/<id>`) |
+| `version` | Son kararlı uygulama sürümü (kartta gösterilir; imaj etiketini sabitlemez) |
 
 ## Sürüm politikası
 
 - Kanal etiketi taşıyan imajlar (`latest`, `stable`, `main`, `ubuntu-xfce`) otomatik güncel kalır; `docker compose pull` en son sürümü getirir.
 - Sürüme sabit imajlar — Immich `v4.0.1`, Uptime Kuma `2` — Dependabot ile haftalık denetlenir; yeni sürüm PR olarak gelir ve CI'dan geçer.
 - Uptime Kuma uzun süre 1.x'te sabitliydi; 2.x serisine alındı (2.5.13).
+- `version`, mağaza kartında ve kaynak karşılaştırmasında gösterilen son kararlı uygulama sürümüdür; imajlar çoğunlukla `latest`/`stable` kanalını izlemeye devam eder. Sürüm bilgisini güncellediğinizde `revision` değerini de artırın.
 - Belirli bir sürüme sabitlemek isterseniz ilgili `compose.yaml` içindeki `image:` etiketini değiştirin (`index.json`'daki `image` alanını da güncelleyin).
 
 ## Katkı: yeni uygulama eklemek
 
 1. `apps/<id>/compose.yaml` oluştur (`services:` + `image:`; host portu `${PORT:-<varsayılan>}`).
-2. Uygulamayı `index.json` → `apps` listesine ekle; zorunlu alanlar: `id`, `name`, `category`, `tagline_tr`, `tagline_en`, `desc_tr`, `desc_en`, `icon`, `tone`, `default_port`, `image`, `path`.
+2. Uygulamayı `index.json` → `apps` listesine ekle; zorunlu alanlar: `id`, `name`, `category`, `tagline_tr`, `tagline_en`, `desc_tr`, `desc_en`, `icon`, `tone`, `default_port`, `image`, `path`, `version`.
 3. Çakışan varsayılan port seçme (listedeki portlar tekil olmalı).
 4. `python3 scripts/validate.py` çalıştır.
 5. PR aç; CI doğrulaması geçince hazır.

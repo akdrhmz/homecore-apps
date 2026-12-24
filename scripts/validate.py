@@ -11,9 +11,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 REQUIRED = [
     "id", "name", "category", "tagline_tr", "tagline_en",
-    "desc_tr", "desc_en", "icon", "tone", "default_port", "image", "path",
+    "desc_tr", "desc_en", "icon", "tone", "default_port", "image", "path", "version",
 ]
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+VERSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,39}$")
 
 
 def main() -> int:
@@ -37,6 +38,9 @@ def main() -> int:
         seen.add(aid)
         if a.get("path") != f"apps/{aid}":
             errs.append(f"{aid}: path must be apps/{aid}")
+        ver = str(a.get("version") or "")
+        if not VERSION_RE.match(ver) or ver.lower() in ("latest", "stable", "main"):
+            errs.append(f"{aid}: version must be a concrete release, not {ver!r}")
         port = a.get("default_port")
         if not isinstance(port, int) or not (1 <= port <= 65535):
             errs.append(f"{aid}: bad default_port")
